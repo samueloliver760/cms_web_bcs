@@ -1,0 +1,41 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^9.0.1",
+        "laravel-datatables-vite": "^0.7.0",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@coreui/coreui": "^5.8.0",
+        "@patternfly/patternfly": "^6.6.0",
+        "axios": "^1.20.0",
+        "bootstrap": "^3.4.1",
+        "bootstrap-datepicker": "^1.10.1",
+        "bootstrap-sass": "^3.4.3",
+        "bootstrap-toggle": "^2.2.2",
+        "datatables": "^1.10.18",
+        "datatables.net": "^2.3.8",
+        "datatables.net-dt": "^2.3.8",
+        "datatables.net-jqui": "^2.3.8",
+        "dayjs": "^1.11.23",
+        "fa-icons": "^0.2.0",
+        "font-awesome": "^4.7.0",
+        "lodash": "^4.18.1",
+        "moment": "^2.30.1",
+        "patternfly": "^3.59.5",
+        "select2": "^4.0.13",
+        "sweetalert2": "^11.26.25",
+        "toastify-js": "^1.12.0",
+        "toastr": "^2.1.4",
+        "vue": "^3.5.43"
+    }
+}
