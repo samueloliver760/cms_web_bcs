@@ -30,10 +30,6 @@
 
                 <div class="card-pf-body">
                     <div class="row">
-                        <p>&nbsp;</p>
-                    </div>
-
-                    <div class="row">
                         <div class="col-md-12">
                             <form id="filter_data">
                                 @csrf
@@ -46,7 +42,7 @@
                                                 <option></option>
                                                 @foreach ($competition as $cpt)
                                                     <option value={{ $cpt->competition_id }}>
-                                                        {{ $cpt->competition_fullname }} ({{ $cpt->competition_slug }})
+                                                        {{ $cpt->competition_slug }} - {{ $cpt->competition_fullname }}
                                                     </option>
                                                 @endforeach
                                             </select>

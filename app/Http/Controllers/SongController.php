@@ -29,8 +29,13 @@ class SongController extends Controller
             return redirect()->back();
         }
 
+        $data['round_type'] = DB::table('round_types')
+            ->select('*')
+            ->get();
+
         $data['competition'] = DB::table('competitions')
             ->select('*')
+            ->where('competitions.competition_id', '!=', 'CP-0012')
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
@@ -71,6 +76,12 @@ class SongController extends Controller
         if ($request->filter_comp) {
             $songs
                 ->where('competitions.competition_id', '=', $request->filter_comp);
+        }
+
+        if ($request->filter_comp && $request->filter_roundtype) {
+            $songs
+                ->where('competitions.competition_id', '=', $request->filter_comp)
+                ->where('participant_categories.roundtype_id', $request->filter_roundtype);
         }
 
         if ($request->filter_registerid) {
@@ -166,10 +177,16 @@ class SongController extends Controller
             DB::beginTransaction();
 
             $messages = array(
+                'competition_list.required' => 'Competition name must be choosen !',
+                'comptype_list.required' => 'Competition type must be choosen !',
+                'roundtype_list.required' => 'Round type must be choosen !',
                 'participant_list.required' => 'Participant name must be choosen !',
             );
 
             $rules = array(
+                'competition_list' => ['required'],
+                'comptype_list' => ['required'],
+                'roundtype_list' => ['required'],
                 'participant_list' => ['required'],
             );
 

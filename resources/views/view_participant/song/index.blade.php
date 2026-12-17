@@ -64,7 +64,7 @@
                                                 <option></option>
                                                 @foreach ($competition as $cpt)
                                                     <option value={{ $cpt->competition_id }}>
-                                                        {{ $cpt->competition_fullname }} ({{ $cpt->competition_slug }})
+                                                        {{ $cpt->competition_slug }} - {{ $cpt->competition_fullname }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -75,6 +75,18 @@
                                             <label for="filter_song">Song</label><span style="color:red;">*</span><br>
                                             <input type="text" class="form-control" id="filter_song" name="filter_song"
                                                 placeholder="Song" autocomplete="off">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="filter_roundtype">Round Type</label><span
+                                                style="color:red;">*</span><br>
+                                            <select name="filter_roundtype" id="filter_roundtype" class="form-control">
+                                                <option></option>
+                                                @foreach ($round_type as $rty)
+                                                    <option value={{ $rty->roundtype_id }}>
+                                                        {{ $rty->roundtype_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -127,6 +139,10 @@
             $('select[name=filter_competition]').select2({
                 placeholder: 'Choose Competition',
             });
+
+            $('select[name=filter_roundtype]').select2({
+                placeholder: 'Choose Round Type',
+            });
         });
 
         var table = $("#songTable").DataTable({
@@ -141,7 +157,8 @@
             ],
             pageLength: 50,
             order: [
-                [1, 'asc']
+                [3, 'asc'],
+                [4, 'asc']
             ],
             dom: '<"top"l>rt<"bottom"ip><"clear">',
             ajax: {
@@ -151,6 +168,8 @@
                     d.filter_registerid = $('#register_num').val();
                     d.filter_comp = $('#filter_competition').val();
                     d.filter_song = $('#filter_song').val();
+                    d.filter_roundtype = $('#filter_roundtype').val();
+
                 },
                 dataSrc: function(json) {
                     return json.data;

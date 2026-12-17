@@ -41,7 +41,7 @@
                                     <div class="col-12">
                                         <div id="previewFlag">
                                             <img id="flag_preview" src="{{ $country->country_flag }}" alt="Flag"
-                                                style="width: 100px; height:100px;">
+                                                style="width: 100px;">
                                         </div>
                                     </div>
 

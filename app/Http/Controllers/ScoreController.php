@@ -66,6 +66,7 @@ class ScoreController extends Controller
             ->select(
                 'scores.score_id',
                 'competitions.competition_slug',
+                'competitions.competition_id',
                 'participants.participant_name',
                 'participant_categories.register_id',
                 'categories.category_name',
@@ -101,6 +102,12 @@ class ScoreController extends Controller
             $scores
                 ->where('competitions.competition_id', $request->filter_comp)
                 ->where('competition_types.comptype_id', $request->filter_comptype);
+        }
+
+        if ($request->filter_comp && $request->filter_roundtype) {
+            $scores
+                ->where('competitions.competition_id', $request->filter_comp)
+                ->where('round_types.roundtype_id', $request->filter_roundtype);
         }
 
         if ($request->filter_comp && $request->filter_comptype && $request->filter_roundtype) {

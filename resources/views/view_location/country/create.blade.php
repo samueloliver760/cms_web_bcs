@@ -41,8 +41,7 @@
                                             style="color: red;">*</span></label>
                                     <div class="col-12">
                                         <div id="previewFlag">
-                                            <img id="flag_preview" src="" alt="Flag"
-                                                style="width: 150px; height:200px;">
+                                            <img id="flag_preview" src="" alt="Flag" style="width: 100px;">
                                         </div>
                                     </div>
                                     <div class="col-12" style="margin-top:15px;">

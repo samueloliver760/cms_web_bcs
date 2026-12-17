@@ -31,7 +31,7 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="competition_name">Competition Name<span style="color:red;">*</span></label>
+                                    <label for="competition_name">Competition Name</label>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($competition as $ct)
@@ -43,8 +43,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="comptype_list">Competition Type Name<span
-                                            style="color:red;">*</span></label>
+                                    <label for="comptype_list">Competition Type Name</label>
                                     <select name="comptype_list" id="comptype_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($competition_type as $ct)
@@ -56,7 +55,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="roundtype_list">Round Type Name<span style="color:red;">*</span></label>
+                                    <label for="roundtype_list">Round Type Name</label>
                                     <select name="roundtype_list" id="roundtype_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($roundtype as $rt)
@@ -74,7 +73,7 @@
                                         @foreach ($participant_data as $pd)
                                             <option value={{ $pd->parcat_id }}
                                                 {{ $pd->parcat_id == $song->parcat_id ? 'selected' : '' }}>
-                                                {{ $pd->participant_name }} ({{ $pd->register_id }})</option>
+                                                {{ $pd->register_id }} - {{ $pd->participant_name }} </option>
                                         @endforeach
                                     </select>
                                 </div>

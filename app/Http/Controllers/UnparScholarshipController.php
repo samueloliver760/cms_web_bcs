@@ -359,10 +359,10 @@ class UnparScholarshipController extends Controller
         try {
             Excel::import(new UnparScholarImport, $request->file('import_unpar_scholar_data'));
             toastr()->success('Data has been import successfully !');
-            return view('view_unpar_scholarship.unpar_scholarship.index');
+            return redirect()->route('unpar_scholar.index');
         } catch (\Exception $e) {
             toastr()->error($e->getMessage());
-            return view('view_unpar_scholarship.unpar_scholarship.index');
+            return redirect()->route('unpar_scholar.index');
         }
     }
 }

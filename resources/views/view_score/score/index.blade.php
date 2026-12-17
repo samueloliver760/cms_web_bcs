@@ -307,9 +307,9 @@
                 render: function(data, type, full, meta) {
                     if (data == false) {
                         return '<span class="label label-danger">No</span>';
-                    } else if (data == true)
+                    } else if (data == true) {
                         return '<span class="label label-success">Yes</span>';
-                    else {
+                    } else {
                         return ' ';
                     }
                 }

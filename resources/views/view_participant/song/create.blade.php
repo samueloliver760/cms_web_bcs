@@ -30,7 +30,7 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="competition_name">Competition Name</label>
+                                    <label for="competition_name">Competition Name<span style="color:red;">*</span></label>
                                     <select name="competition_list" id="competition_list" class="form-control">
                                         <option></option>
                                         @foreach ($competition as $cpt)
@@ -41,7 +41,8 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="comptype_list">Competition Type Name</label>
+                                    <label for="comptype_list">Competition Type Name<span
+                                            style="color:red;">*</span></label>
                                     <select name="comptype_list" id="comptype_list" class="form-control">
                                         <option></option>
                                         @foreach ($competition_type as $ct)
@@ -51,7 +52,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="roundtype_list">Round Type Name</label>
+                                    <label for="roundtype_list">Round Type Name<span style="color:red;">*</span></label>
                                     <select name="roundtype_list" id="roundtype_list" class="form-control">
                                         <option></option>
                                         @foreach ($roundtype as $rt)
@@ -225,9 +226,9 @@
 
                     $.each(response, function(index, participants) {
                         $('#participant_list').append(
-                            '<option value="' + participants.parcat_id + '">' +
-                            participants.participant_name + ' (' + participants
-                            .register_id + ') ' +
+                            '<option value="' + participants.parcat_id + '">' + participants
+                            .register_id + ' - ' +
+                            participants.participant_name +
                             '</option>'
                         );
                     });
