@@ -95,9 +95,9 @@
                                             <th>Competition Year</th>
                                             <th>Competition Start</th>
                                             <th>Competition End</th>
-                                            <th>Is Finished</th>
                                             <th>Competition Website</th>
                                             <th>Is Active</th>
+                                            <th>Is Finished</th>
                                             <th>Created At</th>
                                             <th>Updated At</th>
                                         </tr>
@@ -138,7 +138,8 @@
             ],
             pageLength: 10,
             order: [
-                [1, 'asc']
+                [5, 'asc'],
+                [4, 'asc']
             ],
             dom: '<"top"l>rt<"bottom"ip><"clear">',
             ajax: {
@@ -180,10 +181,10 @@
                 className: 'vertical-align-middle dt-head-center dt-body-left'
             }, {
                 target: 7,
-                className: 'vertical-align-middle dt-head-center dt-body-center'
+                className: 'vertical-align-middle dt-head-center dt-body-left'
             }, {
                 target: 8,
-                className: 'vertical-align-middle dt-head-center dt-body-left'
+                className: 'vertical-align-middle dt-head-center dt-body-center'
             }, {
                 target: 9,
                 className: 'vertical-align-middle dt-head-center dt-body-center'
@@ -218,8 +219,11 @@
                 data: 'competition_end',
                 name: 'competition_end'
             }, {
-                data: 'is_finished',
-                name: 'is_finished',
+                data: 'competition_website',
+                name: 'competition_website'
+            }, {
+                data: 'is_active',
+                name: 'is_active',
                 render: function(data, type, full, meta) {
                     if (data == false) {
                         return '<span class="label label-danger">No</span>';
@@ -228,11 +232,8 @@
                     }
                 }
             }, {
-                data: 'competition_website',
-                name: 'competition_website'
-            }, {
-                data: 'is_active',
-                name: 'is_active',
+                data: 'is_finished',
+                name: 'is_finished',
                 render: function(data, type, full, meta) {
                     if (data == false) {
                         return '<span class="label label-danger">No</span>';

@@ -31,7 +31,7 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="competition_list">Competition</label><br>
+                                    <label for="competition_list">Competition Name</label><br>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($competition as $cpt)
@@ -97,7 +97,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="venue_list">Venue<span style="color:red;">*</span></label><br>
+                                    <label for="venue_list">Venue Name<span style="color:red;">*</span></label><br>
                                     <select name="venue_list" id="venue_list" class="form-control">
                                         <option></option>
                                         @foreach ($venue as $vn)

@@ -68,7 +68,7 @@ class CompetitionController extends Controller
                 'start_date.required' => 'Start date must be filled !',
                 'start_date.after_or_equal' => 'Start date must today date or after !',
                 'end_date.required' => 'End date must be filled !',
-                'end_date.after' => 'End date must after start date !',
+                'end_date.after_or_equal' => 'End date must after start date !',
                 'competition_year.required' => 'Competition year must be filled !',
             );
 
@@ -77,7 +77,7 @@ class CompetitionController extends Controller
                 'competition_slug' => ['required', Rule::unique('competitions', 'competition_slug')],
                 'competition_year' => ['required'],
                 'start_date' => ['required', Rule::date()->format('d/m/Y')->todayOrAfter()],
-                'end_date' => ['required', Rule::date()->format('d/m/Y')->after('start_date')],
+                'end_date' => ['required', Rule::date()->format('d/m/Y')->afterOrEqual('start_date')],
             );
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -146,13 +146,13 @@ class CompetitionController extends Controller
                 'competition_name.unique' => 'Inputted data has been existed. Please input another data !',
                 'competition_slug.required' => 'Competition slug must be filled !',
                 'competition_slug.unique' => 'Inputted data has been existed. Please input another data !',
-                'end_date.after' => 'End date must after start date !',
+                'end_date.after_or_equal' => 'End date must after start date !',
             );
 
             $rules = array(
                 'competition_name' => ['required', Rule::unique('competitions', 'competition_fullname')->ignore($id, 'competition_id')],
                 'competition_slug' => ['required', Rule::unique('competitions', 'competition_slug')->ignore($id, 'competition_id')],
-                'end_date' => [Rule::date()->format('d/m/Y')->after('start_date')],
+                'end_date' => [Rule::date()->format('d/m/Y')->afterOrEqual('start_date')],
             );
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -161,9 +161,6 @@ class CompetitionController extends Controller
                 return response()->json(array('status' => 0, 'message' => $validator->errors()->first()));
             }
 
-            $new_competition_name = $request->input('competition_name');
-            $new_competition_slug = $request->input('competition_slug');
-            $new_competition_year = $request->input('competition_year');
             $new_competition_start = $request->input('start_date');
             $new_competition_end = $request->input('end_date');
             $new_is_finished = $request->input('is_finished');
@@ -171,9 +168,6 @@ class CompetitionController extends Controller
             $new_is_active = $request->input('is_active');
 
             Competitions::findOrFail($id)->update([
-                'competition_fullname' => $new_competition_name,
-                'competition_slug' => $new_competition_slug,
-                'competition_year' => $new_competition_year,
                 'competition_start' => Carbon::createFromFormat('d/m/Y', $new_competition_start)->format('Y-m-d'),
                 'competition_end' => Carbon::createFromFormat('d/m/Y', $new_competition_end)->format('Y-m-d'),
                 'is_finished' => $new_is_finished,

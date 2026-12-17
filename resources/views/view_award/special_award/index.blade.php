@@ -109,10 +109,10 @@
                                         <tr>
                                             <th>Action</th>
                                             <th>Special Award ID</th>
+                                            <th>Competition Slug</th>
                                             <th>Award Name</th>
                                             <th>Choir Member Name</th>
                                             <th>Choir / Solo Name</th>
-                                            <th>Competition Slug</th>
                                             <th>Created At</th>
                                             <th>Updated At</th>
                                         </tr>
@@ -155,7 +155,8 @@
             ],
             pageLength: 10,
             order: [
-                [1, 'asc']
+                [2, 'asc'],
+                [3, 'asc']
             ],
             dom: '<"top"l>rt<"bottom"ip><"clear">',
             ajax: {
@@ -207,6 +208,9 @@
                 data: 'sa_id',
                 name: 'sa_id',
             }, {
+                data: 'competition_slug',
+                name: 'competition_slug',
+            }, {
                 data: 'award_name',
                 name: 'award_name',
             }, {
@@ -215,9 +219,6 @@
             }, {
                 data: 'participant_name',
                 name: 'participant_name',
-            }, {
-                data: 'competition_slug',
-                name: 'competition_slug',
             }, {
                 data: 'created_at',
                 name: 'created_at',

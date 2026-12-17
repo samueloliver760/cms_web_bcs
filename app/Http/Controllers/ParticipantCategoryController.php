@@ -220,6 +220,8 @@ class ParticipantCategoryController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
+            ->where('competitions.is_active', true)
+            ->where('competitions.competition_id', '!=', 'CP-0012')
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
@@ -264,7 +266,8 @@ class ParticipantCategoryController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
-            ->orderBy('competitions.competition_fullname', 'asc')
+            ->where('competitions.competition_id', '!=', 'CP-0012')
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         $data['comptype'] = DB::table('competition_types')
@@ -386,6 +389,7 @@ class ParticipantCategoryController extends Controller
     public function getCategory($comptype)
     {
         return Categories::where('comptype_id', $comptype)
+            ->where('categories.category_id', '!=', 'CY-0006')
             ->orderBy('category_id')
             ->get();
     }

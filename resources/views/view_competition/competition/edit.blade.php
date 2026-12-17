@@ -31,24 +31,24 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="competition_name">Competition Name<span style="color:red;">*</span></label>
+                                    <label for="competition_name">Competition Name</label>
                                     <input type="text" class="form-control" id="competition_name" name="competition_name"
                                         placeholder="Competition Name" autocomplete="off"
-                                        value="{{ $competition->competition_fullname }}">
+                                        value="{{ $competition->competition_fullname }}" disabled>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="competition_slug">Competition Slug<span style="color:red;">*</span></label>
+                                    <label for="competition_slug">Competition Slug</label>
                                     <input type="text" class="form-control" id="competition_slug" name="competition_slug"
                                         placeholder="Competition Slug" autocomplete="off"
-                                        value="{{ $competition->competition_slug }}">
+                                        value="{{ $competition->competition_slug }}" disabled>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="competition_year">Competition Year<span style="color:red;">*</span></label>
+                                    <label for="competition_year">Competition Year</label>
                                     <input type="text" class="form-control datepicker-year" id="competition_year"
                                         name="competition_year" placeholder="Competition Year" autocomplete="off"
-                                        value="{{ $competition->competition_year }}">
+                                        value="{{ $competition->competition_year }}" disabled>
                                 </div>
 
                                 <div class="form-group">

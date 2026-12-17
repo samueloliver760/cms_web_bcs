@@ -61,18 +61,6 @@
                                         </label>
                                     </div>
                                 </div>
-
-                                <div class="form-group">
-                                    <label for="is_active">Is Active</label>
-                                    <div>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="is_active" value="TRUE" checked>Yes
-                                        </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="is_active" value="FALSE">No
-                                        </label>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div class="row">

@@ -56,7 +56,7 @@
                                                 <option></option>
                                                 @foreach ($competition as $cpt)
                                                     <option value={{ $cpt->competition_id }}>
-                                                        {{ $cpt->competition_fullname }} ({{ $cpt->competition_slug }})
+                                                        {{ $cpt->competition_slug }} - {{ $cpt->competition_fullname }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -201,8 +201,9 @@
             ],
             pageLength: 50,
             order: [
+                [2, 'asc'],
                 [3, 'asc'],
-                [1, 'asc']
+                [4, 'asc']
             ],
             dom: '<"top"l>rt<"bottom"ip><"clear">',
             ajax: {

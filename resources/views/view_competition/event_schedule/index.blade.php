@@ -148,7 +148,8 @@
             ],
             pageLength: 10,
             order: [
-                [4, 'asc']
+                [4, 'asc'],
+                [7, 'asc'],
             ],
             dom: '<"top"l>rt<"bottom"ip><"clear">',
             ajax: {

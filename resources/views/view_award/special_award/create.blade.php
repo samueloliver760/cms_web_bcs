@@ -32,6 +32,16 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
+                                    <label for="competition_list">Competition Name<span style="color:red;">*</span></label>
+                                    <select name="competition_list" id="competition_list" class="form-control">
+                                        <option></option>
+                                        @foreach ($competition as $cpt)
+                                            <option value={{ $cpt->competition_id }}>{{ $cpt->competition_slug }} -
+                                                {{ $cpt->competition_fullname }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <label for="award_list">Award Name<span style="color:red;">*</span></label>
                                     <select name="award_list" id="award_list" class="form-control">
                                         <option></option>
@@ -48,20 +58,7 @@
                                         placeholder="Choir Member Name" autocomplete="off">
                                 </div>
                                 <div class="form-group">
-                                    <label for="competition_list">Competition Name<span style="color:red;">*</span></label>
-                                    <select name="competition_list" id="competition_list" class="form-control">
-                                        <option></option>
-                                        @foreach ($competition as $cpt)
-                                            <option value={{ $cpt->competition_id }}>{{ $cpt->competition_slug }} -
-                                                {{ $cpt->competition_fullname }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="participant_list">Solo / Choir Name <span id="tooltip_coordinate"
-                                            class="fa fa-info-circle icon-tooltip" style="margin-left: 5px;"
-                                            onclick="info2()"></span></label><br>
+                                    <label for="participant_list">Solo / Choir Name </label><br>
                                     <select name="participant_list" id="participant_list" class="form-control">
                                         <option></option>
                                     </select>
@@ -93,25 +90,7 @@
                 title: "Information",
                 html: `
                 <p>
-                    Fill this part for a member of the choir participant which isn't in the participant list ! <br>
-
-                    Example: A is a singer or musican from choir AB which was participated in BICF15, therefore type "A" in this part
-                </p>
-            `,
-                width: 600,
-                confirmButtonText: 'Ok'
-            });
-        }
-
-        function info2() {
-            swal.fire({
-                icon: "info",
-                title: "Information",
-                html: `
-                <p>
-                    Fill this part if solo or choir participant is in the participant list ! <br>
-
-                    Example: A is a singer or musican from choir AB which was participated in BICF15, therefore choose choir "AB" in the dropdown for this part
+                    Fill this part for a member of the choir participant or participants who isn't in the participant list.<br>
                 </p>
             `,
                 width: 600,

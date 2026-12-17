@@ -121,8 +121,8 @@ class ParticipantController extends Controller
 
         $data['city'] = DB::table('cities')
             ->select('cities.city_id', 'cities.city_name', 'provinces.province_name', 'countries.country_name')
-            ->join('provinces', 'cities.province_id', 'provinces.province_id')
-            ->join('countries', 'provinces.country_id', 'countries.country_id')
+            ->leftJoin('provinces', 'cities.province_id', 'provinces.province_id')
+            ->leftJoin('countries', 'cities.country_id', 'countries.country_id')
             ->orderBy('cities.city_name', 'asc')
             ->get();
 
@@ -202,8 +202,8 @@ class ParticipantController extends Controller
 
         $data['city'] = DB::table('cities')
             ->select('cities.city_id', 'cities.city_name', 'provinces.province_name', 'countries.country_name')
-            ->join('provinces', 'cities.province_id', 'provinces.province_id')
-            ->join('countries', 'provinces.country_id', 'countries.country_id')
+            ->leftJoin('provinces', 'cities.province_id', 'provinces.province_id')
+            ->leftJoin('countries', 'cities.country_id', 'countries.country_id')
             ->orderBy('cities.city_name', 'asc')
             ->get();
 
