@@ -37,16 +37,12 @@
                                         placeholder="Medal Name" autocomplete="off">
                                 </div>
                                 <div class="form-group">
-                                    <label for="score_lower">Minimum Score<span id="tooltip_coordinate"
-                                            class="fa fa-info-circle icon-tooltip" style="margin-left: 5px;"
-                                            onclick="info()"></span><span style="color:red;"> * </span></label>
+                                    <label for="score_lower">Minimum Score<span style="color:red;"> * </span></label>
                                     <input type="number" step="0.10" class="form-control" id="score_lower"
                                         name="score_lower" placeholder="Minimum Score" autocomplete="off">
                                 </div>
                                 <div class="form-group">
-                                    <label for="score_higher">Maximum Score<span id="tooltip_coordinate"
-                                            class="fa fa-info-circle icon-tooltip" style="margin-left: 5px;"
-                                            onclick="info()"></span> <span style="color:red;">*</span></label>
+                                    <label for="score_higher">Maximum Score<span style="color:red;">*</span></label>
                                     <input type="number" step="0.10" class="form-control" id="score_higher"
                                         name="score_higher" placeholder="Maximum Score" autocomplete="off">
                                 </div>
@@ -82,22 +78,6 @@
 @endsection
 @section('script')
     <script>
-        function info() {
-            swal.fire({
-                icon: "info",
-                title: "Information",
-                html: `
-                <p>
-                    The number must be in 2 decimal point ! <br>
-
-                    Example: 30.00, 70.50
-                </p>
-            `,
-                width: 600,
-                confirmButtonText: 'Ok'
-            });
-        }
-
         var create_medal = function() {
             $("#btnSave").prop('disabled', 'true');
 

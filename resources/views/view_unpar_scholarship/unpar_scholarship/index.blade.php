@@ -55,7 +55,7 @@
                                                 <option></option>
                                                 @foreach ($competition as $cpt)
                                                     <option value={{ $cpt->competition_id }}>
-                                                        {{ $cpt->competition_fullname }}
+                                                        {{ $cpt->competition_slug }} - {{ $cpt->competition_fullname }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -212,7 +212,10 @@
                 name: 'competition_slug',
             }, {
                 data: 'category_name',
-                name: 'category_name'
+                name: null,
+                render: function(data, type, full, meta) {
+                    return `${full.category_name} (${full.roundtype_name})`;
+                }
             }, {
                 data: 'scholarship_value',
                 name: null,

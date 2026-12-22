@@ -54,9 +54,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="sa_winner">Choir Member Name<span id="tooltip_coordinate"
-                                            class="fa fa-info-circle icon-tooltip" style="margin-left: 5px;"
-                                            onclick="info1()"></span></label>
+                                    <label for="sa_winner">Choir Member Name</label>
                                     <input type="text" class="form-control" id="sa_winner" name="sa_winner"
                                         placeholder="Choir Member Name" value="{{ $special_award->sa_winner }}"
                                         autocomplete="off">
@@ -93,20 +91,6 @@
 @endsection
 @section('script')
     <script>
-        function info1() {
-            swal.fire({
-                icon: "info",
-                title: "Information",
-                html: `
-                <p>
-                    Fill this part for a member of the choir participant or participants who isn't in the participant list.<br>
-                </p>
-            `,
-                width: 600,
-                confirmButtonText: 'Ok'
-            });
-        }
-
         $(document).ready(function() {
             $('select[name=award_list').select2({
                 placeholder: 'Choose Award',

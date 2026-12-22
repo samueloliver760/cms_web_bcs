@@ -165,6 +165,8 @@ class EventEduproParticipantController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
+            ->where('competitions.is_active', true)
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         return view('view_educationprogram.event_edupro_participant.create', $data);

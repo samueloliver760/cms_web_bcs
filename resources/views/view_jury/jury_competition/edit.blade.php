@@ -32,7 +32,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="jury_name">Jury Name<span style="color:red;">*</span></label>
-                                    <select name="jury_list" id="jury_list" class="form-control">
+                                    <select name="jury_list" id="jury_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($jury as $jr)
                                             <option value={{ $jr->jury_id }}
@@ -45,13 +45,12 @@
                                 <div class="form-group">
                                     <label for="competition_list">Competition Name<span
                                             style="color:red;">*</span></label><br>
-                                    <select name="competition_list" id="competition_list" class="form-control">
+                                    <select name="competition_list" id="competition_list" class="form-control" disabled>
                                         <option></option>
                                         @foreach ($competition as $comp)
                                             <option value={{ $comp->competition_id }}
                                                 {{ $comp->competition_id == $jurycomp->competition_id ? 'selected' : '' }}>
-                                                {{ $comp->competition_fullname }}
-                                                ({{ $comp->competition_slug }})
+                                                {{ $comp->competition_slug }} - {{ $comp->competition_fullname }}
                                             </option>
                                         @endforeach
                                     </select>

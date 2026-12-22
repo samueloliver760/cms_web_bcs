@@ -45,8 +45,8 @@
                                     <select name="competition_list" id="competition_list" class="form-control">
                                         <option></option>
                                         @foreach ($competition as $comp)
-                                            <option value={{ $comp->competition_id }}>{{ $comp->competition_fullname }}
-                                                ({{ $comp->competition_slug }})
+                                            <option value={{ $comp->competition_id }}>{{ $comp->competition_slug }} -
+                                                {{ $comp->competition_fullname }}
                                             </option>
                                         @endforeach
                                     </select>

@@ -62,11 +62,13 @@ class UnparScholarshipController extends Controller
                 'participants.participant_name',
                 'categories.category_name',
                 'competitions.competition_slug',
+                'round_types.roundtype_name',
                 'unpar_scholarships.scholarship_value',
                 'unpar_scholarships.created_at',
                 'unpar_scholarships.updated_at'
             )
             ->join('participant_categories', 'unpar_scholarships.parcat_id', 'participant_categories.parcat_id')
+            ->join('round_types', 'participant_categories.roundtype_id', 'round_types.roundtype_id')
             ->join('categories', 'participant_categories.category_id', 'categories.category_id')
             ->join('competitions', 'participant_categories.competition_id', 'competitions.competition_id')
             ->join('participants', 'participant_categories.participant_id', 'participants.participant_id');
@@ -151,6 +153,8 @@ class UnparScholarshipController extends Controller
             ->whereNot('competition_slug', 'like', 'CBCC%')
             ->whereNot('competition_slug', 'like', 'SSCC%')
             ->whereNot('competition_slug', 'like', 'Conf%')
+            ->where('competitions.is_active', true)
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         return view('view_unpar_scholarship.unpar_scholarship.create', $data);

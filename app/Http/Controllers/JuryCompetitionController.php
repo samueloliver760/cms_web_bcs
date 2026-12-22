@@ -30,6 +30,7 @@ class JuryCompetitionController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
+            ->where('competitions.competition_id', '!=', 'CP-0011')
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
@@ -52,7 +53,8 @@ class JuryCompetitionController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
-            ->orderBy('competitions.competition_fullname', 'asc')
+            ->where('competitions.is_active', true)
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         return view('view_jury.jury_competition.create', $data);

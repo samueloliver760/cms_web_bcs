@@ -53,7 +53,8 @@ class EventFestivalController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
-            ->where('competitions.is_finished', FALSE)
+            ->where('competitions.is_active', true)
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         $data['festival'] = DB::table('festivals')

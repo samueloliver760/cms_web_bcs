@@ -48,7 +48,9 @@ class CategoryCompetitionController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
+            ->where('competitions.is_active', true)
             ->where('competitions.competition_id', '!=', 'CP-0012')
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         $data['roundtype'] = DB::table('round_types')
@@ -58,6 +60,8 @@ class CategoryCompetitionController extends Controller
 
         $data['category'] = DB::table('categories')
             ->select('categories.category_id', 'categories.category_name')
+            ->orderBy('categories.comptype_id', 'asc')
+            ->orderBy('categories.category_name', 'asc')
             ->get();
 
         return view('view_category.category_competition.create', $data);

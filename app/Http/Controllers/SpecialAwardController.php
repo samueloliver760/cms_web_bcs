@@ -36,6 +36,7 @@ class SpecialAwardController extends Controller
 
         $data['award'] = DB::table('awards')
             ->select('*')
+            ->orderBy('awards.award_name', 'asc')
             ->get();
 
         return view('view_award.special_award.index', $data);
@@ -133,6 +134,7 @@ class SpecialAwardController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_slug', 'competitions.competition_fullname')
+            ->where('competitions.is_active', true)
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 

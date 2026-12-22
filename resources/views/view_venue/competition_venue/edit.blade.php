@@ -34,7 +34,7 @@
                                     <label for="competition_list">Competition</label><br>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
                                         <option value={{ $competition->competition_id }}>
-                                            {{ $competition->competition_fullname }} ({{ $competition->competition_slug }})
+                                            {{ $competition->competition_slug }} - {{ $competition->competition_fullname }}
                                         </option>
                                     </select>
                                 </div>

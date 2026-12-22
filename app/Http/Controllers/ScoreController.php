@@ -272,6 +272,7 @@ class ScoreController extends Controller
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
             ->orderBy('competitions.competition_start', 'asc')
+            ->where('competitions.is_active', true)
             ->where('competitions.competition_id', '!=', 'CP-0012')
             ->get();
 

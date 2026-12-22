@@ -117,6 +117,7 @@ class CompetitionVenueController extends Controller
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
             ->where('competitions.competition_id', '!=', 'CP-0012')
+            ->where('competitions.is_active', true)
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 

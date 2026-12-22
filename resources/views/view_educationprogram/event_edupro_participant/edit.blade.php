@@ -32,11 +32,11 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="competition_list">Competition</label><br>
+                                    <label for="competition_list">Competition Name</label><br>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
                                         <option>
+                                            {{ $competition->competition_slug }} -
                                             {{ $competition->competition_fullname }}
-                                            ({{ $competition->competition_slug }})
                                         </option>
                                     </select>
                                 </div>

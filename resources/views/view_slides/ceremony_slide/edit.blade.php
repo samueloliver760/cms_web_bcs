@@ -34,8 +34,9 @@
                                     <label for="competition_list">Competition Name</label><span
                                         style="color:red;">*</span><br>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
-                                        <option>{{ $competition->competition_fullname }}
-                                            ({{ $competition->competition_slug }})</option>
+                                        <option> {{ $competition->competition_slug }} -
+                                            {{ $competition->competition_fullname }}
+                                        </option>
                                     </select>
                                 </div>
                                 <div class="form-group">

@@ -33,7 +33,7 @@
                                 <div class="form-group">
                                     <label for="competition_list">Competition Name</label>
                                     <select name="competition_list" id="competition_list" class="form-control" disabled>
-                                        <option>{{ $comp->competition_fullname }} ({{ $comp->competition_slug }})</option>
+                                        <option>{{ $comp->competition_slug }} - {{ $comp->competition_fullname }}</option>
                                     </select>
                                 </div>
                                 <div class="form-group">

@@ -24,6 +24,7 @@ class NonCompetitionController extends Controller
         $data['competition'] = DB::table('competitions')
             ->select('*')
             ->where('competitions.competition_id', '!=', 'CP-0012')
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         $data['festival'] = DB::table('festivals')
@@ -38,6 +39,7 @@ class NonCompetitionController extends Controller
     {
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
+            ->where('competitions.is_active', true)
             ->orderBy('competitions.competition_start', 'asc')
             ->get();
 

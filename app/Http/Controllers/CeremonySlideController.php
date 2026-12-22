@@ -135,6 +135,8 @@ class CeremonySlideController extends Controller
 
         $data['competition'] = DB::table('competitions')
             ->select('*')
+            ->where('competitions.is_active', true)
+            ->orderBy('competitions.competition_start', 'asc')
             ->get();
 
         return view('view_slides.ceremony_slide.create', $data);

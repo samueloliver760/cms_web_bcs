@@ -61,9 +61,7 @@
                                         placeholder="Category Code" autocomplete="off">
                                 </div>
                                 <div class="form-group">
-                                    <label for="table_code">Table Code<span id="tooltip_coordinate"
-                                            class="fa fa-info-circle icon-tooltip" style="margin-left: 5px;"
-                                            onclick="info_popup()"></span> <span style="color:red;"> * </span></label>
+                                    <label for="table_code">Table Code <span style="color:red;"> * </span></label>
                                     <input type="text" class="form-control" id="table_code" name="table_code"
                                         placeholder="Table Code" autocomplete="off">
                                 </div>
@@ -88,22 +86,6 @@
 @endsection
 @section('script')
     <script>
-        function info_popup() {
-            swal.fire({
-                icon: "info",
-                title: "Information",
-                html: `
-                <p>
-                    Table code used to difference the table of each category. <br>
-                    
-                    Format: <b>choir/open/solo</b>_<b>acronym of category</b>_<b>table</b>
-                </p>
-            `,
-                width: 600,
-                confirmButtonText: 'Ok'
-            });
-        }
-
         $(document).ready(function() {
             $('select[name=comptype_list').select2({
                 placeholder: 'Choose Competition Type',

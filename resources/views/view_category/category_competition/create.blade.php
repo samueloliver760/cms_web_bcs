@@ -1,5 +1,5 @@
 @extends('layout.backend')
-@section('title', 'Category - Create')
+@section('title', 'Category Competition - Create')
 @section('content')
     <div class="row row-cards-pf">
         <div class="row-cards-pf card-pf">

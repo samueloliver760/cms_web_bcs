@@ -152,7 +152,6 @@ class EventScheduleController extends Controller
         $data['competition'] = DB::table('competitions')
             ->select('competitions.competition_id', 'competitions.competition_fullname', 'competitions.competition_slug')
             ->orderBy('competitions.competition_start', 'asc')
-            ->where('competitions.is_active', TRUE)
             ->get();
 
         $data['venue'] = DB::table('competition_venues')

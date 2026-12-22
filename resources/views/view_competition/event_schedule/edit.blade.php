@@ -37,8 +37,7 @@
                                         @foreach ($competition as $cpt)
                                             <option value={{ $cpt->competition_id }}
                                                 {{ $cpt->competition_id == $event_schedule->competition_id ? 'selected' : '' }}>
-                                                {{ $cpt->competition_fullname }}
-                                                ({{ $cpt->competition_slug }})
+                                                {{ $cpt->competition_slug }} - {{ $cpt->competition_fullname }}
                                             </option>
                                         @endforeach
                                     </select>
